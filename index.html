@@ -132,11 +132,18 @@ a:hover{color:#000}
 .layout6{list-style:none;padding:0 !important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:none !important;margin-top:14px !important}
 .layout6 li{margin:0 !important;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.5}
 .layout6 b{display:block;color:var(--ink);font-size:15px}
+.hwlist{list-style:none;padding:0 !important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:none !important;margin-top:14px !important}
+.hwlist li{margin:0 !important;background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--signal);border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.5}
+.hwlist b{display:block;color:var(--ink);font-size:15px}
+@media (max-width:720px){.hwlist{grid-template-columns:1fr}}
 @media (max-width:720px){.layout6{grid-template-columns:1fr 1fr}}
 @media (max-width:720px){.spec{font-size:14px}.spec td:first-child{white-space:normal}}
 
 .figs{display:grid;gap:16px;margin-top:22px}
 .figs.two{grid-template-columns:1fr 1fr}
+.figs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.figs.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.figs .cap-only{margin:0}
 figure{margin:0}
 figure a{display:block;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:10px;transition:border-color .15s}
 figure a:hover{border-color:var(--ink)}
@@ -182,6 +189,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .stop a{padding:0 0 0 40px}
   .stop .thumb{max-width:320px}
   .figs.two{grid-template-columns:1fr}
+  .figs.three,.figs.four{grid-template-columns:1fr 1fr}
   .project{padding:56px 0 24px}
 }
 @media print{
@@ -259,18 +267,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <li class="stop">
         <a href="#ota">
           <span class="year">2026</span>
-          <div class="thumb ota-thumb" aria-hidden="true">
-            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#12233B"/>
-              <g fill="none" stroke="#E39B2D" stroke-width="3"><path d="M70 90 H330 V210 H70" stroke-dasharray="2 9" stroke-linecap="round"/></g>
-              <g font-family="Pretendard Variable, Pretendard, sans-serif" font-weight="700" font-size="17" text-anchor="middle">
-                <rect x="20" y="62" width="100" height="56" rx="6" fill="#1E3352" stroke="#E39B2D" stroke-width="2"/><text x="70" y="96" fill="#fff">앱마켓</text>
-                <rect x="150" y="62" width="100" height="56" rx="6" fill="#1E3352" stroke="#E39B2D" stroke-width="2"/><text x="200" y="96" fill="#fff">TCU</text>
-                <rect x="280" y="62" width="100" height="56" rx="6" fill="#E39B2D"/><text x="330" y="96" fill="#12233B">VC</text>
-                <rect x="20" y="182" width="360" height="56" rx="6" fill="#1E3352" stroke="#4A5F7D" stroke-width="2"/><text x="200" y="216" fill="#fff">Zonal 제어기 (HILS)</text>
-              </g>
-              <text x="200" y="278" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" fill="#9FB0C4" text-anchor="middle">Install · Update · Recovery · Remove · Verify</text>
-            </svg>
-          </div>
+          <div class="thumb"><img src="assets/thumb-ota.jpg" alt="SCALEXIO HILS와 통합제어기를 연결한 OTA 검증 환경" loading="lazy"></div>
           <h3>OTA</h3>
           <p>통합제어기 OTA 기능 통합 검증</p>
         </a>
@@ -293,7 +290,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <dt>개요</dt>
           <dd>Adaptive AUTOSAR 기반 통합제어기(VC)의 OTA 기능을 표준제어기(Zonal), 앱마켓과 연계해 실험실 HILS 환경에서 통합 검증</dd>
           <dt>개발 환경 및 사용 기술</dt>
-          <dd>HILS(SCALEXIO), dSPACE ControlDesk·AutomationDesk, Adaptive AUTOSAR R22-11 UCM, SOME/IP, DLT, Android 에뮬레이터, TCU</dd>
+          <dd>dSPACE SCALEXIO(SOME/IP Board ×2), ConfigurationDesk·ControlDesk·AutomationDesk, Adaptive AUTOSAR R22-11 UCM, SOME/IP·SD, DLT, Android 에뮬레이터(앱마켓), TCU</dd>
           <dt>역할 및 기여</dt>
           <dd><ul>
             <li>앱마켓–OTA 서버–TCU–VC–Zonal 제어기 검증 환경 통합</li>
@@ -321,43 +318,81 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
             <li>ControlDesk 레이아웃에 VC 내 SW 클러스터 버전, OTA 진행 상태, Zonal 제어기 수신 값을 한 화면으로 연동</li>
           </ul>
           <div class="figs">
-            <figure>
-              <svg viewBox="0 0 880 270" role="img" aria-labelledby="ota-fig-t" style="width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--rule);border-radius:6px">
-                <title id="ota-fig-t">앱마켓(Android 에뮬레이터 IVI)에서 OTA 서버, TCU를 거쳐 통합제어기 VC에 설치되고, VC가 HILS에 모사된 Zonal 제어기를 SOME/IP로 제어하는 OTA 검증 환경</title>
-                <defs><marker id="ota-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#12233B"/></marker></defs>
-                <g font-family="Pretendard Variable, Pretendard, sans-serif" text-anchor="middle">
-                  <rect x="20" y="30" width="170" height="74" rx="6" fill="#FFF6E8" stroke="#E39B2D" stroke-width="2"/>
-                  <text x="105" y="62" font-size="16" font-weight="700" fill="#12233B">앱마켓</text>
-                  <text x="105" y="84" font-size="13" fill="#6A7785">IVI · Android 에뮬레이터</text>
-                  <rect x="240" y="30" width="170" height="74" rx="6" fill="#FFF6E8" stroke="#E39B2D" stroke-width="2"/>
-                  <text x="325" y="62" font-size="16" font-weight="700" fill="#12233B">OTA 서버</text>
-                  <text x="325" y="84" font-size="13" fill="#6A7785">캠페인 생성</text>
-                  <rect x="460" y="30" width="170" height="74" rx="6" fill="#FFF6E8" stroke="#E39B2D" stroke-width="2"/>
-                  <text x="545" y="62" font-size="16" font-weight="700" fill="#12233B">TCU</text>
-                  <text x="545" y="84" font-size="13" fill="#6A7785">HILS TAP 기반 외부망 연동</text>
-                  <rect x="680" y="30" width="180" height="74" rx="6" fill="#FFFFFF" stroke="#12233B" stroke-width="2"/>
-                  <text x="770" y="62" font-size="16" font-weight="700" fill="#12233B">통합제어기 (VC)</text>
-                  <text x="770" y="84" font-size="13" fill="#6A7785">Adaptive AUTOSAR · UCM</text>
-                  <line x1="190" y1="67" x2="238" y2="67" stroke="#12233B" stroke-width="2" marker-end="url(#ota-ah)"/>
-                  <line x1="410" y1="67" x2="458" y2="67" stroke="#12233B" stroke-width="2" marker-end="url(#ota-ah)"/>
-                  <line x1="630" y1="67" x2="678" y2="67" stroke="#12233B" stroke-width="2" marker-end="url(#ota-ah)"/>
-                  <rect x="460" y="160" width="400" height="92" rx="6" fill="#F5F7F9" stroke="#12233B" stroke-width="1.5"/>
-                  <text x="660" y="186" font-size="13" fill="#6A7785">HILS (SCALEXIO)</text>
-                  <text x="660" y="214" font-size="16" font-weight="700" fill="#12233B">Zonal 제어기 모사</text>
-                  <text x="660" y="236" font-size="13" fill="#6A7785">SOME/IP 인터페이스 사양 기반</text>
-                  <line x1="770" y1="104" x2="770" y2="158" stroke="#12233B" stroke-width="2" marker-end="url(#ota-ah)"/>
-                  <text x="758" y="136" font-size="13" fill="#12233B" text-anchor="end">SOME/IP 제어 명령</text>
-                  <rect x="20" y="160" width="390" height="92" rx="6" fill="#FFFFFF" stroke="#D8DFE6" stroke-width="1.5"/>
-                  <text x="215" y="194" font-size="16" font-weight="700" fill="#12233B">ControlDesk · AutomationDesk</text>
-                  <text x="215" y="218" font-size="13" fill="#6A7785">앱마켓 조작 · DLT 로그 판정</text>
-                  <text x="215" y="238" font-size="13" fill="#6A7785">SW 클러스터 버전 · Zonal 수신 값 관찰</text>
-                  <line x1="410" y1="206" x2="458" y2="206" stroke="#6A7785" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ota-ah)"/>
-                  <line x1="20" y1="122" x2="630" y2="122" stroke="#E39B2D" stroke-width="3" stroke-linecap="round"/>
-                  <text x="325" y="142" font-size="12" fill="#6A7785">새로 통합한 OTA 경로</text>
-                </g>
-              </svg>
-              <figcaption>앱마켓부터 Zonal 제어기까지 통합한 OTA 검증 환경 (모식도)</figcaption>
-            </figure>
+            <figure><a href="assets/ota-env-config.jpg"><img src="assets/ota-env-config.jpg" alt="PC의 앱마켓과 ControlDesk, 표준제어기 5종을 모사한 SCALEXIO, VC, TCU로 구성된 OTA 검증 환경 구성도" loading="lazy" width="770" height="434"></a>
+              <figcaption>통합제어기 OTA 기능 검증 환경 구성도: ① 앱마켓 ② OTA 서버 ③ TCU ④ VC ⑤ Zonal 제어기(HILS)</figcaption></figure>
+          </div>
+          <div class="figs two">
+            <figure><a href="assets/ota-hw-setup.jpg"><img src="assets/ota-hw-setup.jpg" alt="노트북, SCALEXIO, 통합제어기 보드로 구성된 실험실 검증 환경 사진" loading="lazy" width="1600" height="1200"></a>
+              <figcaption>실험실 HILS 환경 구성</figcaption></figure>
+            <figure><a href="assets/ota-hw-closeup.jpg"><img src="assets/ota-hw-closeup.jpg" alt="SCALEXIO와 Ethernet으로 연결된 통합제어기 보드" loading="lazy" width="1100" height="1100"></a>
+              <figcaption>SCALEXIO와 VC 간 Ethernet 연결</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="topic">
+          <h3>HW 구성과 네트워크 설계</h3>
+          <p>실차에서는 표준제어기 5개와 VC, DCU가 통합 네트워크 제어기를 거쳐 Ethernet 기반 SOME/IP로 통신합니다. 실험실 검증에서는 표준제어기를 HILS에 모사하고, VC만 실물로 연결했습니다.</p>
+          <div class="figs">
+            <figure><a href="assets/ota-system.jpg"><img src="assets/ota-system.jpg" alt="표준제어기 1~5, 통합 네트워크 제어기, VC, DCU와 각 센서·액추에이터로 구성된 SDV 과제 시스템 구성도" loading="lazy" width="1054" height="540"></a>
+              <figcaption>SDV 과제 시스템 구성도 (실차 기준)</figcaption></figure>
+          </div>
+          <ul class="hwlist">
+            <li><b>표준제어기 모사 (SCALEXIO)</b>표준제어기 #1~#5 모사 환경을 SCALEXIO에 구성하고, SOME/IP Board 2장의 Ethernet 포트로 VC와 연결. #1~#4는 Classic AUTOSAR, #5는 POSIX OS 기반 SOME/IP 제어기를 모사</li>
+            <li><b>통합제어기 (VC)</b>Adaptive AUTOSAR 기반 실물 보드. 애플리케이션과 제어기 SW가 SW 클러스터 단위로 UCM에 설치·관리됨</li>
+            <li><b>TCU · 외부망</b>HILS 장비의 TAP 기능으로 VC–TCU 간 외부망을 연동해 OTA 서버 캠페인을 VC까지 전달</li>
+            <li><b>PC</b>ConfigurationDesk·MATLAB으로 플랜트 모델 구성, ControlDesk로 모사·관찰, AutomationDesk로 자동 평가, Android 에뮬레이터로 앱마켓 실행</li>
+          </ul>
+          <div class="figs">
+            <figure><a href="assets/ota-vc-hils.jpg"><img src="assets/ota-vc-hils.jpg" alt="SCALEXIO 안의 표준제어기 1~5 모사 환경이 SOME/IP Board 1, 2를 거쳐 VC와 연결된 구성도" loading="lazy" width="1336" height="672"></a>
+              <figcaption>VC–HILS 간 SOME/IP 통신 검증 구성</figcaption></figure>
+          </div>
+          <p style="margin-top:18px"><b>노드별 주소와 ID 대역</b></p>
+          <p>서비스 탐색(SD)은 UDP 멀티캐스트로 진행되며, 노드마다 IP와 Client·Service ID 대역을 나눠 모사 환경을 구성했습니다.</p>
+          <div class="tblwrap">
+            <table class="spec wide">
+              <thead><tr><th>노드</th><th>IP</th><th>Client ID</th><th>Service ID</th></tr></thead>
+              <tbody>
+<tr><td>CCU</td><td>10.100.0.30</td><td>0x0201 ~ 0x0299</td><td>0x1201 ~ 0x1299</td></tr>
+<tr><td>MAIN</td><td>10.100.0.40</td><td>0x0301 ~ 0x0399</td><td>0x1301 ~ 0x1399</td></tr>
+<tr><td>ZONE1</td><td>10.100.0.50</td><td>0x0501 ~ 0x0599</td><td>0x1501 ~ 0x1599</td></tr>
+<tr><td>ZONE2</td><td>10.100.0.60</td><td>0x0601 ~ 0x0699</td><td>0x1601 ~ 0x1699</td></tr>
+<tr><td>ZONE3</td><td>10.100.0.70</td><td>0x0701 ~ 0x0799</td><td>0x1701 ~ 0x1799</td></tr>
+<tr><td>ZONE4</td><td>10.100.0.80</td><td>0x0801 ~ 0x0899</td><td>0x1801 ~ 0x1899</td></tr>
+<tr><td>ZONE5</td><td>10.100.0.90</td><td>0x0901 ~ 0x0999</td><td>0x1901 ~ 0x1999</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="topic">
+          <h3>앱마켓 연동</h3>
+          <p>Android 에뮬레이터에서 실행한 앱마켓으로 실제 사용자와 같은 순서를 밟아 OTA를 요청했습니다. 설치를 요청하면 OTA 서버가 VC의 현재 상태와 비교해 캠페인을 만들고, TCU가 이를 받아 VC에 패키지를 설치합니다. 설치된 버전은 HILS 화면과 연동해 확인했습니다.</p>
+          <ol class="flow">
+            <li>자동 로그인</li><li>대상 SW 검색</li><li class="busy">구독·설치 요청</li><li>OTA 서버 캠페인 생성</li><li>TCU 수신</li><li class="busy">VC 설치</li><li>HILS 버전 연동</li>
+          </ol>
+          <div class="figs three">
+            <figure><a href="assets/ota-am-login.png"><img src="assets/ota-am-login.png" alt="앱마켓 로그인 화면" loading="lazy" width="520" height="390"></a>
+              <figcaption>① 로그인</figcaption></figure>
+            <figure><a href="assets/ota-am-search.png"><img src="assets/ota-am-search.png" alt="MoodLamp를 검색한 앱마켓 화면" loading="lazy" width="700" height="360"></a>
+              <figcaption>② 대상 SW 검색 ([제어기 SW] MoodLamp)</figcaption></figure>
+            <figure><a href="assets/ota-am-subscribe.png"><img src="assets/ota-am-subscribe.png" alt="구독 및 결제 버튼이 있는 앱 상세 화면" loading="lazy" width="700" height="290"></a>
+              <figcaption>③ 구독·설치 요청</figcaption></figure>
+          </div>
+          <p style="margin-top:18px">버튼은 VC에 설치된 버전에 따라 바뀌도록 연동했습니다.</p>
+          <ul>
+            <li>미설치: 구독 및 설치</li>
+            <li>현재 버전 &lt; 최신 버전: 업데이트 (현재 1.0.0, 최신 1.0.1 표시)</li>
+            <li>현재 버전 = 최신 버전: 삭제 후 구독 해제</li>
+          </ul>
+          <div class="figs two">
+            <figure><a href="assets/ota-am-installed.png"><img src="assets/ota-am-installed.png" alt="현재 1.0.0, 최신 1.0.1과 업데이트, 삭제 버튼이 보이는 화면" loading="lazy" width="700" height="290"></a>
+              <figcaption>설치 후 1.0.0</figcaption></figure>
+            <figure><a href="assets/ota-am-update-req.png"><img src="assets/ota-am-update-req.png" alt="업데이트 요청됨 표시 화면" loading="lazy" width="700" height="290"></a>
+              <figcaption>업데이트 요청됨</figcaption></figure>
+            <figure><a href="assets/ota-am-updated.png"><img src="assets/ota-am-updated.png" alt="현재 1.0.1로 바뀌고 삭제 버튼만 남은 화면" loading="lazy" width="700" height="290"></a>
+              <figcaption>업데이트 후 1.0.1</figcaption></figure>
+            <figure><a href="assets/ota-am-remove-req.png"><img src="assets/ota-am-remove-req.png" alt="삭제 요청됨 표시 화면" loading="lazy" width="700" height="290"></a>
+              <figcaption>삭제 요청됨</figcaption></figure>
           </div>
         </article>
 
@@ -377,6 +412,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <ol class="flow">
             <li>미설치</li><li class="busy">설치 중</li><li>1.0.0</li><li class="busy">업데이트 중</li><li>1.0.1</li><li class="busy">삭제 중</li><li>미설치</li>
           </ol>
+          <div class="figs">
+            <figure><a href="assets/ota-cd-001.jpg"><img src="assets/ota-cd-001.jpg" alt="OTA_001 원터치 릴렉스 모드 ControlDesk 화면. 운전석 시트, 무드램프, 리어커튼의 Zone·Service 번호, 상태, 신호 값 표시" loading="lazy" width="1490" height="761"></a>
+              <figcaption>OTA_001 원터치 릴렉스 모드 레이아웃: 관련 Zonal 제어기 3종의 상태와 신호 값을 함께 표시</figcaption></figure>
+          </div>
+          <ul style="margin-top:14px">
+            <li>데이터 필드는 VC → Zonal 제어 명령(TX)의 Argument·SessionID와, Zonal 제어기에 실제 반영된 값(RX)을 나란히 배치해 명령과 반영 결과를 바로 비교</li>
+          </ul>
         </article>
 
         <article class="topic">
@@ -418,6 +460,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <tr><td>014</td><td>DMS SW</td><td>1.0.0 → 1.0.1</td><td>졸음 → 전방 → 흡연 → 통화</td><td>졸음, 전방 주시 경고만</td><td>흡연, 통화 경고 추가</td></tr>
               </tbody>
             </table>
+          </div>
+          <div class="figs two">
+            <figure><a href="assets/ota-cd-009-before.jpg"><img src="assets/ota-cd-009-before.jpg" alt="무드램프 SW 1.0.0에서 확장 범위 명령이 거부되어 RED, 밝기 3이 유지된 화면" loading="lazy" width="1490" height="750"></a>
+              <figcaption>009 무드램프 1.0.0: 확장 범위 명령 거부, RED / 3 유지</figcaption></figure>
+            <figure><a href="assets/ota-cd-009-after.jpg"><img src="assets/ota-cd-009-after.jpg" alt="무드램프 SW 1.0.1에서 확장 범위 명령이 반영되어 PINK, 밝기 5가 된 화면" loading="lazy" width="1490" height="750"></a>
+              <figcaption>009 무드램프 1.0.1: 확장 범위 반영, PINK / 5</figcaption></figure>
+            <figure><a href="assets/ota-cd-002.jpg"><img src="assets/ota-cd-002.jpg" alt="노담 관리 서비스 설치 후 흡연 감지 시 공조가 외기, 풍량 80으로 바뀐 화면" loading="lazy" width="1490" height="750"></a>
+              <figcaption>002 노담 관리 서비스: 흡연 감지 시 공조 외기 전환</figcaption></figure>
+            <figure><a href="assets/ota-cd-014.jpg"><img src="assets/ota-cd-014.jpg" alt="DMS SW 업데이트 후 졸음, 전방 미주시, 흡연, 통화 알림이 표시된 화면" loading="lazy" width="1490" height="750"></a>
+              <figcaption>014 DMS 1.0.1: 흡연·통화 알림 추가</figcaption></figure>
           </div>
         </article>
 
