@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정우현 포트폴리오</title>
-<meta name="description" content="Automotive Software Engineer 정우현의 포트폴리오. SOME/IP 인터페이스 HILS 검증, 자율주행 로봇 개발 프로젝트.">
+<meta name="claude:search" content="자동차 SW 엔지니어 개인 포트폴리오 웹사이트. SDV 통합제어기 SOME/IP 인터페이스 HILS 검증과 OTA 기능 통합 검증, 자율주행 로봇 프로젝트 Grobot과 Carrier를 소개한다. 상단 타임라인과 프로젝트별 개요, 역할, 성과, 그림으로 구성된 밝은 톤의 이력 페이지.">
+<meta name="description" content="Automotive Software Engineer 정우현의 포트폴리오. SOME/IP 인터페이스 HILS 검증, 통합제어기 OTA 기능 통합 검증, 자율주행 로봇 개발 프로젝트.">
 <meta property="og:title" content="정우현 포트폴리오">
-<meta property="og:description" content="Automotive Software Engineer · SOME/IP HILS 검증, 자율주행 로봇 개발">
+<meta property="og:description" content="Automotive Software Engineer · SOME/IP HILS 검증, OTA 통합 검증, 자율주행 로봇 개발">
 <meta property="og:image" content="assets/scalexio.jpg">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
   color-scheme: light;
@@ -62,7 +63,7 @@ a:hover{color:#000}
 /* route: the one memorable element */
 .route{padding:24px 0 88px}
 .route h2{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 18px;letter-spacing:0}
-.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
 .track::before{
   content:"";position:absolute;left:0;right:0;top:9px;height:3px;border-radius:2px;
   background:linear-gradient(90deg,var(--rule),var(--signal));
@@ -75,7 +76,7 @@ a:hover{color:#000}
 .stop:last-child a::before{background:var(--signal)}
 .stop .year{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);font-size:15px}
 .stop .thumb{margin:12px 0 14px;border-radius:6px;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--rule)}
-.stop .thumb img{width:100%;height:100%;object-fit:cover}
+.stop .thumb img,.stop .thumb svg{width:100%;height:100%;object-fit:cover;display:block}
 .stop h3{margin:0;color:var(--ink);font-size:22px;letter-spacing:-.02em}
 .stop p{margin:2px 0 0;color:var(--muted);font-size:15px}
 .stop a:hover h3{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:4px}
@@ -105,6 +106,34 @@ a:hover{color:#000}
 .topic li{margin:3px 0}
 .topic li ul{margin-top:2px}
 .sub{color:var(--muted)}
+.spec{width:100%;max-width:var(--measure);border-collapse:collapse;margin:14px 0 6px;font-size:15px}
+.spec th,.spec td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.spec th{color:var(--ink);font-size:14px;font-weight:700;border-bottom:2px solid var(--ink)}
+.spec td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.spec .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.steps{counter-reset:st;list-style:none;padding:0 !important;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-width:none !important;margin-top:14px !important}
+.steps li{counter-increment:st;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;margin:0 !important;font-size:14px;line-height:1.45}
+.steps li::before{content:counter(st);display:block;font-weight:700;color:var(--signal);font-variant-numeric:tabular-nums}
+.steps li.judge{border-color:var(--signal)}
+.flow{list-style:none;padding:0 !important;margin:14px 0 6px !important;display:flex;flex-wrap:wrap;gap:6px;max-width:none !important}
+.flow li{margin:0 !important;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:5px 10px;font-size:14px;position:relative}
+.flow li.busy{border-color:var(--signal);background:#FFF6E8}
+.flow li + li::before{content:"→";position:absolute;left:-12px;top:5px;color:var(--muted);font-size:12px}
+.flow li + li{margin-left:8px !important}
+.tblwrap{overflow-x:auto;max-width:100%;margin:14px 0 6px}
+.tblwrap .spec{max-width:none;margin:0}
+.spec.wide{min-width:620px}
+.matrix td{text-align:center}
+.matrix td:first-child,.matrix td:nth-child(2){text-align:left}
+.matrix th:not(:nth-child(-n+2)){text-align:center}
+.pass{display:inline-block;font-size:12px;font-weight:700;color:#1E6B3A;background:#E6F2EA;border-radius:3px;padding:1px 6px}
+.na{color:var(--muted)}
+.matrix tr.grp td{background:var(--paper);color:var(--muted);font-weight:600;font-size:13px;text-align:left}
+.layout6{list-style:none;padding:0 !important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:none !important;margin-top:14px !important}
+.layout6 li{margin:0 !important;background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:10px 12px;font-size:14px;line-height:1.5}
+.layout6 b{display:block;color:var(--ink);font-size:15px}
+@media (max-width:720px){.layout6{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.spec{font-size:14px}.spec td:first-child{white-space:normal}}
 
 .figs{display:grid;gap:16px;margin-top:22px}
 .figs.two{grid-template-columns:1fr 1fr}
@@ -133,6 +162,10 @@ figcaption{margin-top:8px;font-size:14px;color:var(--muted);line-height:1.55}
 footer{border-top:1px solid var(--rule);padding:32px 0 48px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
+@media (max-width:1000px){
+  .track{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+  .track::before{display:none}
+}
 @media (max-width:900px){
   .project-body{grid-template-columns:1fr;gap:36px}
   .facts{position:static;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:20px}
@@ -145,7 +178,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .hero .wrap{grid-template-columns:1fr;gap:28px}
   .portrait{width:140px;order:-1}
   .track{grid-template-columns:1fr;gap:28px}
-  .track::before{left:9px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,var(--rule),var(--signal))}
+  .track::before{display:block;left:9px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,var(--rule),var(--signal))}
   .stop a{padding:0 0 0 40px}
   .stop .thumb{max-width:320px}
   .figs.two{grid-template-columns:1fr}
@@ -164,6 +197,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <strong>정우현</strong>
     <nav aria-label="섹션">
+      <a href="#ota">OTA</a>
       <a href="#sdv">SDV</a>
       <a href="#grobot">Grobot</a>
       <a href="#carrier">Carrier</a>
@@ -222,7 +256,242 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <p>SOME/IP 통신 인터페이스 검증 연구</p>
         </a>
       </li>
+      <li class="stop">
+        <a href="#ota">
+          <span class="year">2026</span>
+          <div class="thumb ota-thumb" aria-hidden="true">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#12233B"/>
+              <g fill="none" stroke="#E39B2D" stroke-width="3"><path d="M70 90 H330 V210 H70" stroke-dasharray="2 9" stroke-linecap="round"/></g>
+              <g font-family="Pretendard Variable, Pretendard, sans-serif" font-weight="700" font-size="17" text-anchor="middle">
+                <rect x="20" y="62" width="100" height="56" rx="6" fill="#1E3352" stroke="#E39B2D" stroke-width="2"/><text x="70" y="96" fill="#fff">앱마켓</text>
+                <rect x="150" y="62" width="100" height="56" rx="6" fill="#1E3352" stroke="#E39B2D" stroke-width="2"/><text x="200" y="96" fill="#fff">TCU</text>
+                <rect x="280" y="62" width="100" height="56" rx="6" fill="#E39B2D"/><text x="330" y="96" fill="#12233B">VC</text>
+                <rect x="20" y="182" width="360" height="56" rx="6" fill="#1E3352" stroke="#4A5F7D" stroke-width="2"/><text x="200" y="216" fill="#fff">Zonal 제어기 (HILS)</text>
+              </g>
+              <text x="200" y="278" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" fill="#9FB0C4" text-anchor="middle">Install · Update · Recovery · Remove · Verify</text>
+            </svg>
+          </div>
+          <h3>OTA</h3>
+          <p>통합제어기 OTA 기능 통합 검증</p>
+        </a>
+      </li>
     </ol>
+  </div>
+</section>
+
+<!-- OTA -->
+<section class="project" id="ota">
+  <div class="wrap">
+    <header class="project-head">
+      <p class="period">연구 기간 2026.01 – 2026.12</p>
+      <h2>OTA</h2>
+      <p class="lede">통합제어기(VC) OTA 기능 통합 검증, 앱마켓부터 Zonal 제어기까지</p>
+    </header>
+    <div class="project-body">
+      <aside class="facts">
+        <dl>
+          <dt>개요</dt>
+          <dd>Adaptive AUTOSAR 기반 통합제어기(VC)의 OTA 기능을 표준제어기(Zonal), 앱마켓과 연계해 실험실 HILS 환경에서 통합 검증</dd>
+          <dt>개발 환경 및 사용 기술</dt>
+          <dd>HILS(SCALEXIO), dSPACE ControlDesk·AutomationDesk, Adaptive AUTOSAR R22-11 UCM, SOME/IP, DLT, Android 에뮬레이터, TCU</dd>
+          <dt>역할 및 기여</dt>
+          <dd><ul>
+            <li>앱마켓–OTA 서버–TCU–VC–Zonal 제어기 검증 환경 통합</li>
+            <li>OTA 상태 연동 ControlDesk 검증 화면 설계</li>
+            <li>UCM 요구사항 기반 테스트 케이스 73개 설계</li>
+            <li>DLT 로그·SW 클러스터·Zonal 상태 판정 기준 수립</li>
+            <li>AutomationDesk 기반 OTA 평가 자동화</li>
+            <li>통합 검증 보고서 작성</li>
+          </ul></dd>
+          <dt>성과</dt>
+          <dd class="award">수요기업 평가 (2026.11.27)<br>OTA 테스트 케이스 73개 전 항목 PASS</dd>
+          <dd><ul>
+            <li>70개 테스트 케이스 무인 연속 실행 (3시간 30분)</li>
+            <li>애플리케이션 8종, 제어기 SW 8종 대상 OTA 검증</li>
+          </ul></dd>
+        </dl>
+      </aside>
+      <div class="topics">
+        <article class="topic">
+          <h3>검증 환경 통합</h3>
+          <p>기존 HILS 환경은 Zonal 제어기 모사와 SOME/IP 기능 검증까지만 가능했고, 앱마켓에서 시작되는 OTA 흐름은 다룰 수 없었습니다. HILS에 IVI가 없었고, HILS 장비도 외부망과 통신할 수 없었기 때문입니다.</p>
+          <ul>
+            <li>Android 에뮬레이터로 IVI를 모사해 앱마켓 구독·설치·업데이트·삭제 요청 연동</li>
+            <li>HILS 장비의 TAP 기능으로 VC와 TCU 간 외부망을 연결해 OTA 서버 캠페인 수신</li>
+            <li>ControlDesk 레이아웃에 VC 내 SW 클러스터 버전, OTA 진행 상태, Zonal 제어기 수신 값을 한 화면으로 연동</li>
+          </ul>
+          <div class="figs">
+            <figure>
+              <svg viewBox="0 0 880 270" role="img" aria-labelledby="ota-fig-t" style="width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--rule);border-radius:6px">
+                <title id="ota-fig-t">앱마켓(Android 에뮬레이터 IVI)에서 OTA 서버, TCU를 거쳐 통합제어기 VC에 설치되고, VC가 HILS에 모사된 Zonal 제어기를 SOME/IP로 제어하는 OTA 검증 환경</title>
+                <defs><marker id="ota-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#12233B"/></marker></defs>
+                <g font-family="Pretendard Variable, Pretendard, sans-serif" text-anchor="middle">
+                  <rect x="20" y="30" width="170" height="74" rx="6" fill="#FFF6E8" stroke="#E39B2D" stroke-width="2"/>
+                  <text x="105" y="62" font-size="16" font-weight="700" fill="#12233B">앱마켓</text>
+                  <text x="105" y="84" font-size="13" fill="#6A7785">IVI · Android 에뮬레이터</text>
+                  <rect x="240" y="30" width="170" height="74" rx="6" fill="#FFF6E8" stroke="#E39B2D" stroke-width="2"/>
+                  <text x="325" y="62" font-size="16" font-weight="700" fill="#12233B">OTA 서버</text>
+                  <text x="325" y="84" font-size="13" fill="#6A7785">캠페인 생성</text>
+                  <rect x="460" y="30" width="170" height="74" rx="6" fill="#FFF6E8" stroke="#E39B2D" stroke-width="2"/>
+                  <text x="545" y="62" font-size="16" font-weight="700" fill="#12233B">TCU</text>
+                  <text x="545" y="84" font-size="13" fill="#6A7785">HILS TAP 기반 외부망 연동</text>
+                  <rect x="680" y="30" width="180" height="74" rx="6" fill="#FFFFFF" stroke="#12233B" stroke-width="2"/>
+                  <text x="770" y="62" font-size="16" font-weight="700" fill="#12233B">통합제어기 (VC)</text>
+                  <text x="770" y="84" font-size="13" fill="#6A7785">Adaptive AUTOSAR · UCM</text>
+                  <line x1="190" y1="67" x2="238" y2="67" stroke="#12233B" stroke-width="2" marker-end="url(#ota-ah)"/>
+                  <line x1="410" y1="67" x2="458" y2="67" stroke="#12233B" stroke-width="2" marker-end="url(#ota-ah)"/>
+                  <line x1="630" y1="67" x2="678" y2="67" stroke="#12233B" stroke-width="2" marker-end="url(#ota-ah)"/>
+                  <rect x="460" y="160" width="400" height="92" rx="6" fill="#F5F7F9" stroke="#12233B" stroke-width="1.5"/>
+                  <text x="660" y="186" font-size="13" fill="#6A7785">HILS (SCALEXIO)</text>
+                  <text x="660" y="214" font-size="16" font-weight="700" fill="#12233B">Zonal 제어기 모사</text>
+                  <text x="660" y="236" font-size="13" fill="#6A7785">SOME/IP 인터페이스 사양 기반</text>
+                  <line x1="770" y1="104" x2="770" y2="158" stroke="#12233B" stroke-width="2" marker-end="url(#ota-ah)"/>
+                  <text x="758" y="136" font-size="13" fill="#12233B" text-anchor="end">SOME/IP 제어 명령</text>
+                  <rect x="20" y="160" width="390" height="92" rx="6" fill="#FFFFFF" stroke="#D8DFE6" stroke-width="1.5"/>
+                  <text x="215" y="194" font-size="16" font-weight="700" fill="#12233B">ControlDesk · AutomationDesk</text>
+                  <text x="215" y="218" font-size="13" fill="#6A7785">앱마켓 조작 · DLT 로그 판정</text>
+                  <text x="215" y="238" font-size="13" fill="#6A7785">SW 클러스터 버전 · Zonal 수신 값 관찰</text>
+                  <line x1="410" y1="206" x2="458" y2="206" stroke="#6A7785" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ota-ah)"/>
+                  <line x1="20" y1="122" x2="630" y2="122" stroke="#E39B2D" stroke-width="3" stroke-linecap="round"/>
+                  <text x="325" y="142" font-size="12" fill="#6A7785">새로 통합한 OTA 경로</text>
+                </g>
+              </svg>
+              <figcaption>앱마켓부터 Zonal 제어기까지 통합한 OTA 검증 환경 (모식도)</figcaption>
+            </figure>
+          </div>
+        </article>
+
+
+        <article class="topic">
+          <h3>OTA 상태 연동 검증 화면</h3>
+          <p>OTA 조작, VC 내부 상태, Zonal 제어기 반응을 따로 확인하면 어느 단계에서 문제가 생겼는지 바로 알기 어려웠습니다. 그래서 ControlDesk 레이아웃 하나에 세 가지를 모았습니다.</p>
+          <ul class="layout6">
+            <li><b>케이스 이름</b>테스트 케이스 번호와 대상 SW</li>
+            <li><b>앱마켓 상태</b>VC SW 클러스터 기준 미설치 / 1.0.0 / 1.0.1</li>
+            <li><b>현재 상태</b>OTA 진행 문구, 서비스 동작 또는 제한</li>
+            <li><b>버튼</b>앱마켓 설치·업데이트·삭제, 서비스 조건 입력, 초기화</li>
+            <li><b>Zonal 상태</b>제어기 상태와 시나리오별 상태 표시</li>
+            <li><b>데이터 필드</b>Zonal 수신 값과 VC → Zonal 명령(TX) 값</li>
+          </ul>
+          <p style="margin-top:16px">한 대상 SW는 아래 순서로 상태가 바뀌며, 진행 중 구간은 화면에서 따로 표시했습니다.</p>
+          <ol class="flow">
+            <li>미설치</li><li class="busy">설치 중</li><li>1.0.0</li><li class="busy">업데이트 중</li><li>1.0.1</li><li class="busy">삭제 중</li><li>미설치</li>
+          </ol>
+        </article>
+
+        <article class="topic">
+          <h3>UCM 요구사항 기반 테스트 설계</h3>
+          <p>Adaptive AUTOSAR R22-11의 UCM 요구사항과 애플리케이션·SOME/IP 인터페이스 사양을 근거로 5개 카테고리를 구성하고, 앱마켓 애플리케이션 8종과 제어기 SW 8종을 대상으로 테스트 케이스를 설계했습니다.</p>
+          <table class="spec">
+            <thead><tr><th>카테고리</th><th>근거</th><th>PASS 조건</th><th class="num">TC</th></tr></thead>
+            <tbody>
+              <tr><td>Install</td><td>RS_UCM_00001</td><td>OTA 캠페인 완료, SW 클러스터 등록</td><td class="num">16</td></tr>
+              <tr><td>Update</td><td>RS_UCM_00003</td><td>패키지와 SW 클러스터 버전 일치 (1.0.0 → 1.0.1)</td><td class="num">16</td></tr>
+              <tr><td>Recovery</td><td>RS_UCM_00008, 00027</td><td>업데이트 중 VC 전원 차단, 재부팅 후 정상 복구</td><td class="num">16</td></tr>
+              <tr><td>Remove</td><td>RS_UCM_00004</td><td>SW 클러스터 등록 정보 제거</td><td class="num">16</td></tr>
+              <tr><td>Verify</td><td>기능 사양, SOME/IP 사양</td><td>같은 입력에서 OTA 전 서비스 제한, OTA 후 서비스 동작</td><td class="num">9</td></tr>
+            </tbody>
+          </table>
+          <ul style="margin-top:14px">
+            <li>판정 근거를 세 가지로 분리
+              <ul class="sub"><li>VC DLT 로그: 캠페인 시작, 다운로드, 설치, 버전 비교, 클러스터 반영, 활성화, 종료 순서</li><li>VC 내부 SW 클러스터 등록 정보와 버전</li><li>HILS에 모사한 Zonal 제어기의 OTA 전후 수신 값</li></ul></li>
+            <li>Verify 예시: 무드램프 SW 1.0.0은 확장 범위 색상·밝기 명령을 거부하고, 1.0.1로 업데이트한 뒤에는 같은 명령이 반영되는지 확인</li>
+          </ul>
+        </article>
+
+
+        <article class="topic">
+          <h3>OTA 전후 서비스 동작 비교</h3>
+          <p>설치나 업데이트가 끝났다는 로그만으로는 기능이 실제로 바뀌었는지 알 수 없습니다. 그래서 같은 입력을 OTA 전과 후에 한 번씩 넣고, HILS에 모사한 Zonal 제어기가 받은 값을 비교했습니다. 버전 차이가 Zonal 동작에 나타나지 않는 SW는 이 비교에서 제외했습니다.</p>
+          <div class="tblwrap">
+            <table class="spec wide">
+              <thead><tr><th>No.</th><th>대상</th><th>OTA</th><th>입력</th><th>OTA 전 (서비스 제한)</th><th>OTA 후 (서비스 동작)</th></tr></thead>
+              <tbody>
+<tr><td>001</td><td>원터치 릴렉스 모드</td><td>설치</td><td>원터치 릴렉스 실행</td><td>무드램프 RED / 6, 커튼 정지</td><td>무드램프 BLUE / 1, 커튼 닫힘</td></tr>
+<tr><td>002</td><td>노담 관리 서비스</td><td>설치</td><td>흡연 감지</td><td>공조 내기 유지, 풍량 20</td><td>외기 전환, 풍량 80</td></tr>
+<tr><td>003</td><td>지능형 와이퍼 제어</td><td>설치</td><td>가속 후 감속</td><td>와이퍼 INT1 고정</td><td>차속 연동, 90 km/h에서 LOW</td></tr>
+<tr><td>004</td><td>후석 프라이버시 모드</td><td>설치</td><td>후석 탑승 감지</td><td>커튼 열림 유지</td><td>커튼 닫힘</td></tr>
+<tr><td>005</td><td>아이케어 서비스</td><td>설치</td><td>시선 8방향 이동</td><td>스마트 필름 투명 유지</td><td>구역별 필름 투명도 조절</td></tr>
+<tr><td>009</td><td>무드램프 SW</td><td>1.0.0 → 1.0.1</td><td>색상·밝기 명령 3회</td><td>확장 범위 무시, RED / 3 유지</td><td>확장 범위 색상·밝기 반영</td></tr>
+<tr><td>011</td><td>리어 커튼 SW</td><td>1.0.0 → 1.0.1</td><td>기어 P → R → D</td><td>기어 연동 없음</td><td>R에서 열림, D 20 km/h에서 닫힘</td></tr>
+<tr><td>013</td><td>와이퍼 SW</td><td>1.0.0 → 1.0.1</td><td>강우량 변화</td><td>INT1 유지</td><td>강우량 연동, 비 그치면 OFF</td></tr>
+<tr><td>014</td><td>DMS SW</td><td>1.0.0 → 1.0.1</td><td>졸음 → 전방 → 흡연 → 통화</td><td>졸음, 전방 주시 경고만</td><td>흡연, 통화 경고 추가</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="topic">
+          <h3>DLT 로그 기반 판정</h3>
+          <p>VC의 OTA 클라이언트와 UCM이 남기는 DLT 로그에서 아래 단계가 순서대로 나타나는지로 캠페인 성공을 판정했습니다.</p>
+          <ol class="flow">
+            <li>캠페인 시작</li><li>다운로드 완료</li><li>설치 시작</li><li class="busy">버전 일치 확인</li><li>클러스터 등록 반영</li><li class="busy">활성화 성공</li><li>처리 종료</li>
+          </ol>
+          <ul style="margin-top:14px">
+            <li>Update: 패키지 버전과 VC SW 클러스터 버전이 1.0.1로 일치하는지 확인</li>
+            <li>Recovery: 전송 중 VC 전원을 강제로 차단하고, 재부팅 후 캠페인이 다시 이어져 목표 버전까지 반영되는지 확인</li>
+            <li>Remove: 삭제 캠페인 완료 후 VC에서 SW 클러스터 등록 정보가 사라졌는지 확인</li>
+          </ul>
+        </article>
+
+        <article class="topic">
+          <h3>OTA 평가 자동화</h3>
+          <p>AutomationDesk에서 OTA 조작, 서비스 동작 확인, DLT 로그 판정을 한 시퀀스로 묶었습니다. Install·Update·Recovery·Remove는 2, 3단계를 빼고, Verify는 전 단계를 수행합니다.</p>
+          <ol class="steps">
+            <li>OTA_RUN<br>초기 상태로 정리</li>
+            <li>AUD_RUN<br>OTA 전 서비스 실행</li>
+            <li class="judge">AUD_CHECK<br>서비스 제한 판정</li>
+            <li>DLT_START<br>로그 수집 시작</li>
+            <li>OTA_RUN<br>설치 또는 업데이트</li>
+            <li>DLT_WAIT<br>처리 종료 대기</li>
+            <li class="judge">DLT_RESULT<br>캠페인 완료 판정</li>
+            <li>AUD_RUN<br>OTA 후 서비스 실행</li>
+            <li class="judge">AUD_CHECK<br>서비스 동작 판정</li>
+            <li>OTA_RUN<br>삭제 후 초기화</li>
+          </ol>
+          <ul style="margin-top:14px">
+            <li>테스트 케이스는 Excel로 관리하고, AutomationDesk가 이를 읽어 시퀀스를 실행한 뒤 리포트를 생성</li>
+            <li>70개 테스트 케이스를 한 세션에서 3시간 30분 동안 무인 연속 실행</li>
+          </ul>
+        </article>
+
+        <article class="topic">
+          <h3>검증 결과</h3>
+          <p>애플리케이션과 제어기 SW 16종 모두 Install, Update, Recovery, Remove를 통과했고, Verify 대상 9종도 전부 통과했습니다.</p>
+          <div class="tblwrap">
+            <table class="spec wide matrix">
+              <thead><tr><th>No.</th><th>대상</th><th>Install</th><th>Update</th><th>Recovery</th><th>Remove</th><th>Verify</th></tr></thead>
+              <tbody>
+<tr class="grp"><td colspan="7">앱마켓 애플리케이션</td></tr>
+<tr><td>001</td><td>원터치 릴렉스 모드</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>002</td><td>노담 관리 서비스</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>003</td><td>지능형 와이퍼 제어 서비스</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>004</td><td>후석 프라이버시 모드</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>005</td><td>아이케어 서비스</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>006</td><td>스마트 퍼스널 모빌리티 서비스</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="na">–</span></td></tr>
+<tr><td>007</td><td>EV 충전 케어 서비스</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="na">–</span></td></tr>
+<tr><td>008</td><td>긴급 상황 라이프가드 서비스</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="na">–</span></td></tr>
+<tr class="grp"><td colspan="7">제어기 SW</td></tr>
+<tr><td>009</td><td>무드램프</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>010</td><td>ROA</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="na">–</span></td></tr>
+<tr><td>011</td><td>리어 커튼</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>012</td><td>운전석 시트</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="na">–</span></td></tr>
+<tr><td>013</td><td>와이퍼</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>014</td><td>DMS</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td></tr>
+<tr><td>015</td><td>스마트 필름</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="na">–</span></td></tr>
+<tr><td>016</td><td>HVAC</td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="pass">PASS</span></td><td><span class="na">–</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="sub" style="font-size:14px">– : 앱마켓 단독으로 설치되거나, 버전 차이가 Zonal 동작에 나타나지 않아 Verify에서 제외한 대상</p>
+          <p style="margin-top:18px"><b>예외 케이스: PDW 옵션</b></p>
+          <ul>
+            <li>PDW OFF, 후방만 동작, 전후방 동작의 3가지 옵션별로 기어·차속·장애물 거리 조건을 바꿔 가며 검증</li>
+            <li>VC가 보낸 SOME/IP 메시지 Payload에서 좌·우·중앙 거리 단계 값을 읽어 기대값과 비교, 3개 케이스 PASS</li>
+          </ul>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -317,6 +586,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
               <figcaption>AUD 동작 시퀀스 설계</figcaption></figure>
           </div>
         </article>
+
       </div>
     </div>
   </div>
@@ -526,6 +796,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <ul class="tools">
           <li>Docker</li><li>VSCode</li><li>Git / GitHub</li><li>MATLAB</li>
           <li>Notion</li><li>Confluence</li><li>Autosar.io</li>
+          <li>dSPACE ConfigurationDesk</li><li>ControlDesk</li><li>AutomationDesk</li><li>Wireshark</li><li>DLT Viewer</li>
         </ul>
       </div>
       <div>
