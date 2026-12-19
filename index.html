@@ -63,7 +63,7 @@ a:hover{color:#000}
 /* route: the one memorable element */
 .route{padding:24px 0 88px}
 .route h2{font-size:15px;font-weight:600;color:var(--muted);margin:0 0 18px;letter-spacing:0}
-.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;position:relative}
 .track::before{
   content:"";position:absolute;left:0;right:0;top:9px;height:3px;border-radius:2px;
   background:linear-gradient(90deg,var(--rule),var(--signal));
@@ -106,6 +106,12 @@ a:hover{color:#000}
 .topic li{margin:3px 0}
 .topic li ul{margin-top:2px}
 .sub{color:var(--muted)}
+.phase{margin:0 0 40px;padding:20px 22px;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--signal);border-radius:6px;max-width:var(--measure)}
+.phase + .topic{margin-top:0}
+.phase .when{margin:0;font-size:14px;font-weight:700;color:var(--signal);font-variant-numeric:tabular-nums}
+.phase h3{margin:2px 0 6px;color:var(--ink);font-size:26px;letter-spacing:-.025em}
+.phase p{margin:0;font-size:15px}
+.phase.next{margin-top:72px}
 .spec{width:100%;max-width:var(--measure);border-collapse:collapse;margin:14px 0 6px;font-size:15px}
 .spec th,.spec td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
 .spec th{color:var(--ink);font-size:14px;font-weight:700;border-bottom:2px solid var(--ink)}
@@ -169,10 +175,6 @@ figcaption{margin-top:8px;font-size:14px;color:var(--muted);line-height:1.55}
 footer{border-top:1px solid var(--rule);padding:32px 0 48px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
-@media (max-width:1000px){
-  .track{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
-  .track::before{display:none}
-}
 @media (max-width:900px){
   .project-body{grid-template-columns:1fr;gap:36px}
   .facts{position:static;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:20px}
@@ -185,7 +187,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .hero .wrap{grid-template-columns:1fr;gap:28px}
   .portrait{width:140px;order:-1}
   .track{grid-template-columns:1fr;gap:28px}
-  .track::before{display:block;left:9px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,var(--rule),var(--signal))}
+  .track::before{left:9px;right:auto;top:0;bottom:0;width:3px;height:auto;background:linear-gradient(180deg,var(--rule),var(--signal))}
   .stop a{padding:0 0 0 40px}
   .stop .thumb{max-width:320px}
   .figs.two{grid-template-columns:1fr}
@@ -205,7 +207,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="wrap">
     <strong>정우현</strong>
     <nav aria-label="섹션">
-      <a href="#ota">OTA</a>
       <a href="#sdv">SDV</a>
       <a href="#grobot">Grobot</a>
       <a href="#carrier">Carrier</a>
@@ -258,51 +259,40 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       </li>
       <li class="stop">
         <a href="#sdv">
-          <span class="year">2025</span>
+          <span class="year">2025 – 2026</span>
           <div class="thumb"><img src="assets/thumb-scalexio.jpg" alt="dSPACE SCALEXIO HILS 장비" loading="lazy"></div>
           <h3>SDV</h3>
-          <p>SOME/IP 통신 인터페이스 검증 연구</p>
-        </a>
-      </li>
-      <li class="stop">
-        <a href="#ota">
-          <span class="year">2026</span>
-          <div class="thumb" aria-hidden="true">
-            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#12233B"/>
-              <g fill="none" stroke="#E39B2D" stroke-width="3"><path d="M70 90 H330 V210 H70" stroke-dasharray="2 9" stroke-linecap="round"/></g>
-              <g font-family="Pretendard Variable, Pretendard, sans-serif" font-weight="700" font-size="17" text-anchor="middle">
-                <rect x="20" y="62" width="100" height="56" rx="6" fill="#1E3352" stroke="#E39B2D" stroke-width="2"/><text x="70" y="96" fill="#fff">앱마켓</text>
-                <rect x="150" y="62" width="100" height="56" rx="6" fill="#1E3352" stroke="#E39B2D" stroke-width="2"/><text x="200" y="96" fill="#fff">TCU</text>
-                <rect x="280" y="62" width="100" height="56" rx="6" fill="#E39B2D"/><text x="330" y="96" fill="#12233B">VC</text>
-                <rect x="20" y="182" width="360" height="56" rx="6" fill="#1E3352" stroke="#4A5F7D" stroke-width="2"/><text x="200" y="216" fill="#fff">Zonal 제어기 (HILS)</text>
-              </g>
-              <text x="200" y="278" font-family="Pretendard Variable, Pretendard, sans-serif" font-size="14" fill="#9FB0C4" text-anchor="middle">Install · Update · Recovery · Remove · Verify</text>
-            </svg>
-          </div>
-          <h3>OTA</h3>
-          <p>통합제어기 OTA 기능 통합 검증</p>
+          <p>SOME/IP 인터페이스 검증에서 OTA 통합 검증까지</p>
         </a>
       </li>
     </ol>
   </div>
 </section>
 
-<!-- OTA -->
-<section class="project" id="ota">
+<!-- SDV -->
+<section class="project" id="sdv">
   <div class="wrap">
     <header class="project-head">
-      <p class="period">연구 기간 2026.01 – 2026.12</p>
-      <h2>OTA</h2>
-      <p class="lede">통합제어기(VC) OTA 기능 통합 검증, 앱마켓부터 Zonal 제어기까지</p>
+      <p class="period">연구 기간 2025.03 – 2026.12</p>
+      <h2>SDV</h2>
+      <p class="lede">차량 통합제어기의 SOME/IP 인터페이스 검증에서 OTA 기능 통합 검증까지</p>
     </header>
     <div class="project-body">
       <aside class="facts">
         <dl>
           <dt>개요</dt>
-          <dd>Adaptive AUTOSAR 기반 통합제어기(VC)의 OTA 기능을 표준제어기(Zonal), 앱마켓과 연계해 실험실 HILS 환경에서 통합 검증</dd>
+          <dd>Adaptive AUTOSAR 기반 통합제어기(VC)를 대상으로, 1단계에서 SOME/IP 통신 인터페이스를 HILS로 검증하고 2단계에서 같은 환경을 확장해 앱마켓부터 Zonal 제어기까지 이어지는 OTA 기능을 통합 검증</dd>
           <dt>개발 환경 및 사용 기술</dt>
-          <dd>dSPACE SCALEXIO(SOME/IP Board ×2), ConfigurationDesk·ControlDesk·AutomationDesk, Adaptive AUTOSAR R22-11 UCM, SOME/IP·SD, DLT, Android 에뮬레이터(앱마켓), TCU</dd>
-          <dt>역할 및 기여</dt>
+          <dd>dSPACE SCALEXIO(SOME/IP Board ×2), ConfigurationDesk·ControlDesk·AutomationDesk, AUTOSAR Adaptive(R22-11 UCM), SOME/IP·SD, DLT, Python, Android 에뮬레이터(앱마켓), TCU</dd>
+          <dt>역할 및 기여 · 1단계 (2025)</dt>
+          <dd><ul>
+            <li>Ethernet 기반 HILS 검증 환경 구축</li>
+            <li>SOME/IP 서비스 플랜트 모델링</li>
+            <li>제어기 모사 환경 구축 및 기능 검증 평가</li>
+            <li>통신 인터페이스 기반 제어기 ARXML 설계</li>
+            <li>Python 기반 검증 평가 자동화</li>
+          </ul></dd>
+          <dt>역할 및 기여 · 2단계 (2026)</dt>
           <dd><ul>
             <li>앱마켓–OTA 서버–TCU–VC–Zonal 제어기 검증 환경 통합</li>
             <li>OTA 상태 연동 ControlDesk 검증 화면 설계</li>
@@ -312,17 +302,94 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
             <li>통합 검증 보고서 작성</li>
           </ul></dd>
           <dt>성과</dt>
+          <dd class="award">특허 출원 (2026.03.09)<br>인터페이스 사양 기반 디바이스 모사 통신 시험 방법 및 장치</dd>
           <dd class="award">수요기업 평가 (2026.11.27)<br>OTA 테스트 케이스 73개 전 항목 PASS</dd>
           <dd><ul>
-            <li>70개 테스트 케이스 무인 연속 실행 (3시간 30분)</li>
-            <li>애플리케이션 8종, 제어기 SW 8종 대상 OTA 검증</li>
+            <li>OTA 테스트 케이스 70개 무인 연속 실행 (3시간 30분)</li>
           </ul></dd>
         </dl>
       </aside>
       <div class="topics">
+        <div class="phase">
+          <p class="when">1단계 · 2025.03 – 2025.12</p>
+          <h3>SOME/IP 통신 인터페이스 검증</h3>
+          <p>Adaptive AUTOSAR가 적용된 통합제어기의 SOME/IP 인터페이스를 HILS에 모사한 도메인 제어기와 연결해 검증했습니다.</p>
+        </div>
+
+        <article class="topic">
+          <h3>HILS 검증 아키텍처</h3>
+          <ul>
+            <li>통신 사양 기반 플랜트 모델링</li>
+            <li>ConfigurationDesk로 HILS 환경 구성
+              <ul class="sub"><li>HILS와 플랜트 모델 간 IO 매핑</li></ul></li>
+            <li>ControlDesk로 제어기 입출력 모사
+              <ul class="sub"><li>실시간 데이터 모니터링</li><li>동작 검증 시나리오 설계 (33개)</li><li>기능 사양 경계값, 타이밍 등 검증</li></ul></li>
+            <li>AutomationDesk
+              <ul class="sub"><li>Python 기반 검증 평가 자동화</li></ul></li>
+          </ul>
+          <div class="figs">
+            <figure><a href="assets/sdv-hils-arch.jpg"><img src="assets/sdv-hils-arch.jpg" alt="ARXML에서 플랜트 모델, ConfigurationDesk를 거쳐 SCALEXIO와 ControlDesk로 이어지는 HILS 검증 구성" loading="lazy" width="1094" height="636"></a>
+              <figcaption>HILS 검증 아키텍처</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="topic">
+          <h3>SOME/IP 서비스 디버깅</h3>
+          <ul>
+            <li>SOME/IP 인터페이스 설계 사양 확인</li>
+            <li>Wireshark 기반 SOME/IP Payload 분석</li>
+            <li>Telnet 기반 제어기 내 ERROR 디버깅</li>
+          </ul>
+          <div class="figs two">
+            <figure><a href="assets/sdv-wireshark.jpg"><img src="assets/sdv-wireshark.jpg" alt="Wireshark에서 SOME/IP Method 패킷을 확인한 화면" loading="lazy" width="613" height="671"></a>
+              <figcaption>Wireshark 상 Method 송신 확인</figcaption></figure>
+            <div>
+              <figure><a href="assets/sdv-interface-tree.jpg"><img src="assets/sdv-interface-tree.jpg" alt="설계된 SOME/IP 서비스 인터페이스 트리" loading="lazy" width="827" height="274"></a></figure>
+              <figure style="margin-top:12px"><a href="assets/sdv-telnet-debug.jpg"><img src="assets/sdv-telnet-debug.jpg" alt="Telnet으로 확인한 제어기 로그" loading="lazy" width="760" height="206"></a>
+                <figcaption>설계 인터페이스 확인 및 디버깅</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic">
+          <h3>제어기 10종 기능 검증</h3>
+          <p>dSPACE ControlDesk 환경에서 ROA, RearCurtain, PDW, DriverSeat, MoodLamp 등 도메인 제어기의 SOME/IP 통신 기반 제어 명령에 대한 기능을 검증했습니다.</p>
+          <div class="figs">
+            <figure><a href="assets/sdv-controller-env.jpg"><img src="assets/sdv-controller-env.jpg" alt="제어기별 ControlDesk 실시간 모사 화면" loading="lazy" width="1218" height="529"></a>
+              <figcaption>제어기별 실시간 모사 환경 구축</figcaption></figure>
+          </div>
+          <div class="figs two">
+            <figure><a href="assets/sdv-wiper-mfsw.jpg"><img src="assets/sdv-wiper-mfsw.jpg" alt="와이퍼 MFSW 동작에 따른 제어기 출력 모사 환경" loading="lazy" width="517" height="344"></a>
+              <figcaption>와이퍼 MFSW 동작에 따른 제어기 출력 모사 환경 (모식도)</figcaption></figure>
+            <figure><a href="assets/sdv-gear.jpg"><img src="assets/sdv-gear.jpg" alt="기어 동작에 따른 제어 출력 모사 환경" loading="lazy" width="482" height="344"></a>
+              <figcaption>기어 동작에 따른 제어 동작 출력 모사 환경 (모식도)</figcaption></figure>
+          </div>
+        </article>
+
+        <article class="topic">
+          <h3>검증 평가 자동화</h3>
+          <ul>
+            <li>AutomationDesk 기반 평가 자동화 환경 구축</li>
+            <li>테스트 케이스별 경계값, 악조건, 병렬 처리 등에 대한 검증 평가 수행</li>
+          </ul>
+          <div class="figs">
+            <figure><a href="assets/sdv-testcases.jpg"><img src="assets/sdv-testcases.jpg" alt="Action과 Evaluation 함수로 구성된 시험 평가 테스트 케이스 표" loading="lazy" width="2284" height="1339"></a>
+              <figcaption>시험 평가 테스트 케이스 작성</figcaption></figure>
+            <figure><a href="assets/sdv-aud-sequence.jpg"><img src="assets/sdv-aud-sequence.jpg" alt="TestCase, Action, Evaluation 블록으로 구성된 AutomationDesk 시퀀스" loading="lazy" width="587" height="329"></a>
+              <figcaption>AUD 동작 시퀀스 설계</figcaption></figure>
+          </div>
+        </article>
+
+
+        <div class="phase next" id="ota">
+          <p class="when">2단계 · 2026.01 – 2026.12</p>
+          <h3>통합제어기 OTA 기능 통합 검증</h3>
+          <p>1단계에서 구축한 SOME/IP HILS 환경을 확장해, 앱마켓에서 시작한 OTA가 VC를 거쳐 Zonal 제어기 동작까지 바꾸는지 검증했습니다.</p>
+        </div>
+
         <article class="topic">
           <h3>검증 환경 통합</h3>
-          <p>기존 HILS 환경은 Zonal 제어기 모사와 SOME/IP 기능 검증까지만 가능했고, 앱마켓에서 시작되는 OTA 흐름은 다룰 수 없었습니다. HILS에 IVI가 없었고, HILS 장비도 외부망과 통신할 수 없었기 때문입니다.</p>
+          <p>1단계 HILS 환경은 Zonal 제어기 모사와 SOME/IP 기능 검증까지만 가능했고, 앱마켓에서 시작되는 OTA 흐름은 다룰 수 없었습니다. HILS에 IVI가 없었고, HILS 장비도 외부망과 통신할 수 없었기 때문입니다.</p>
           <ul>
             <li>Android 에뮬레이터로 IVI를 모사해 앱마켓 구독·설치·업데이트·삭제 요청 연동</li>
             <li>HILS 장비의 TAP 기능으로 VC와 TCU 간 외부망을 연결해 OTA 서버 캠페인 수신</li>
@@ -547,103 +614,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
             <li>VC가 보낸 SOME/IP 메시지 Payload에서 좌·우·중앙 거리 단계 값을 읽어 기대값과 비교, 3개 케이스 PASS</li>
           </ul>
         </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SDV -->
-<section class="project" id="sdv">
-  <div class="wrap">
-    <header class="project-head">
-      <p class="period">연구 기간 2025.03 – 2025.12</p>
-      <h2>SDV</h2>
-      <p class="lede">차량 통합제어기의 SOME/IP 통신 인터페이스 검증 연구</p>
-    </header>
-    <div class="project-body">
-      <aside class="facts">
-        <dl>
-          <dt>개요</dt>
-          <dd>Adaptive AUTOSAR가 적용된 통합제어기의 SOME/IP 통신 인터페이스 검증</dd>
-          <dt>개발 환경 및 사용 기술</dt>
-          <dd>HILS(SCALEXIO), AUTOSAR Adaptive, Python</dd>
-          <dt>역할 및 기여</dt>
-          <dd><ul>
-            <li>Ethernet 기반 HILS 검증 환경 구축</li>
-            <li>SOME/IP 서비스 플랜트 모델링</li>
-            <li>제어기 모사 환경 구축 및 기능 검증 평가</li>
-            <li>통신 인터페이스 기반 제어기 ARXML 설계</li>
-            <li>Python 기반 검증 평가 자동화</li>
-          </ul></dd>
-          <dt>성과</dt>
-          <dd class="award">특허 출원 (2026.03.09)<br>인터페이스 사양 기반 디바이스 모사 통신 시험 방법 및 장치</dd>
-        </dl>
-      </aside>
-      <div class="topics">
-        <article class="topic">
-          <h3>HILS 검증 아키텍처</h3>
-          <ul>
-            <li>통신 사양 기반 플랜트 모델링</li>
-            <li>ConfigurationDesk로 HILS 환경 구성
-              <ul class="sub"><li>HILS와 플랜트 모델 간 IO 매핑</li></ul></li>
-            <li>ControlDesk로 제어기 입출력 모사
-              <ul class="sub"><li>실시간 데이터 모니터링</li><li>동작 검증 시나리오 설계 (33개)</li><li>기능 사양 경계값, 타이밍 등 검증</li></ul></li>
-            <li>AutomationDesk
-              <ul class="sub"><li>Python 기반 검증 평가 자동화</li></ul></li>
-          </ul>
-          <div class="figs">
-            <figure><a href="assets/sdv-hils-arch.jpg"><img src="assets/sdv-hils-arch.jpg" alt="ARXML에서 플랜트 모델, ConfigurationDesk를 거쳐 SCALEXIO와 ControlDesk로 이어지는 HILS 검증 구성" loading="lazy" width="1094" height="636"></a>
-              <figcaption>HILS 검증 아키텍처</figcaption></figure>
-          </div>
-        </article>
-
-        <article class="topic">
-          <h3>SOME/IP 서비스 디버깅</h3>
-          <ul>
-            <li>SOME/IP 인터페이스 설계 사양 확인</li>
-            <li>Wireshark 기반 SOME/IP Payload 분석</li>
-            <li>Telnet 기반 제어기 내 ERROR 디버깅</li>
-          </ul>
-          <div class="figs two">
-            <figure><a href="assets/sdv-wireshark.jpg"><img src="assets/sdv-wireshark.jpg" alt="Wireshark에서 SOME/IP Method 패킷을 확인한 화면" loading="lazy" width="613" height="671"></a>
-              <figcaption>Wireshark 상 Method 송신 확인</figcaption></figure>
-            <div>
-              <figure><a href="assets/sdv-interface-tree.jpg"><img src="assets/sdv-interface-tree.jpg" alt="설계된 SOME/IP 서비스 인터페이스 트리" loading="lazy" width="827" height="274"></a></figure>
-              <figure style="margin-top:12px"><a href="assets/sdv-telnet-debug.jpg"><img src="assets/sdv-telnet-debug.jpg" alt="Telnet으로 확인한 제어기 로그" loading="lazy" width="760" height="206"></a>
-                <figcaption>설계 인터페이스 확인 및 디버깅</figcaption></figure>
-            </div>
-          </div>
-        </article>
-
-        <article class="topic">
-          <h3>제어기 10종 기능 검증</h3>
-          <p>dSPACE ControlDesk 환경에서 ROA, RearCurtain, PDW, DriverSeat, MoodLamp 등 도메인 제어기의 SOME/IP 통신 기반 제어 명령에 대한 기능을 검증했습니다.</p>
-          <div class="figs">
-            <figure><a href="assets/sdv-controller-env.jpg"><img src="assets/sdv-controller-env.jpg" alt="제어기별 ControlDesk 실시간 모사 화면" loading="lazy" width="1218" height="529"></a>
-              <figcaption>제어기별 실시간 모사 환경 구축</figcaption></figure>
-          </div>
-          <div class="figs two">
-            <figure><a href="assets/sdv-wiper-mfsw.jpg"><img src="assets/sdv-wiper-mfsw.jpg" alt="와이퍼 MFSW 동작에 따른 제어기 출력 모사 환경" loading="lazy" width="517" height="344"></a>
-              <figcaption>와이퍼 MFSW 동작에 따른 제어기 출력 모사 환경 (모식도)</figcaption></figure>
-            <figure><a href="assets/sdv-gear.jpg"><img src="assets/sdv-gear.jpg" alt="기어 동작에 따른 제어 출력 모사 환경" loading="lazy" width="482" height="344"></a>
-              <figcaption>기어 동작에 따른 제어 동작 출력 모사 환경 (모식도)</figcaption></figure>
-          </div>
-        </article>
-
-        <article class="topic">
-          <h3>검증 평가 자동화</h3>
-          <ul>
-            <li>AutomationDesk 기반 평가 자동화 환경 구축</li>
-            <li>테스트 케이스별 경계값, 악조건, 병렬 처리 등에 대한 검증 평가 수행</li>
-          </ul>
-          <div class="figs">
-            <figure><a href="assets/sdv-testcases.jpg"><img src="assets/sdv-testcases.jpg" alt="Action과 Evaluation 함수로 구성된 시험 평가 테스트 케이스 표" loading="lazy" width="2284" height="1339"></a>
-              <figcaption>시험 평가 테스트 케이스 작성</figcaption></figure>
-            <figure><a href="assets/sdv-aud-sequence.jpg"><img src="assets/sdv-aud-sequence.jpg" alt="TestCase, Action, Evaluation 블록으로 구성된 AutomationDesk 시퀀스" loading="lazy" width="587" height="329"></a>
-              <figcaption>AUD 동작 시퀀스 설계</figcaption></figure>
-          </div>
-        </article>
-
       </div>
     </div>
   </div>
