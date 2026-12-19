@@ -287,7 +287,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <dt>역할 및 기여 · 1단계 (2025)</dt>
           <dd><ul>
             <li>Ethernet 기반 HILS 검증 환경 구축</li>
-            <li>SOME/IP 서비스 플랜트 모델링</li>
+            <li>SOME/IP 인터페이스 모델링 및 HILS 연동</li>
             <li>제어기 모사 환경 구축 및 기능 검증 평가</li>
             <li>통신 인터페이스 기반 제어기 ARXML 설계</li>
             <li>Python 기반 검증 평가 자동화</li>
@@ -320,9 +320,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <article class="topic">
           <h3>HILS 검증 아키텍처</h3>
           <ul>
-            <li>통신 사양 기반 플랜트 모델링</li>
-            <li>ConfigurationDesk로 HILS 환경 구성
-              <ul class="sub"><li>HILS와 플랜트 모델 간 IO 매핑</li></ul></li>
+            <li>통신 사양 기반 SOME/IP 인터페이스 모델링</li>
+            <li>ConfigurationDesk로 SOME/IP 인터페이스를 HILS에 연동
+              <ul class="sub"><li>플랜트 모델은 툴로 생성해 사용</li></ul></li>
             <li>ControlDesk로 제어기 입출력 모사
               <ul class="sub"><li>실시간 데이터 모니터링</li><li>동작 검증 시나리오 설계 (33개)</li><li>기능 사양 경계값, 타이밍 등 검증</li></ul></li>
             <li>AutomationDesk
@@ -413,7 +413,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
             <li><b>표준제어기 모사 (SCALEXIO)</b>표준제어기 #1~#5 모사 환경을 SCALEXIO에 구성하고, SOME/IP Board 2장의 Ethernet 포트로 VC와 연결. #1~#4는 Classic AUTOSAR, #5는 POSIX OS 기반 SOME/IP 제어기를 모사</li>
             <li><b>통합제어기 (VC)</b>Adaptive AUTOSAR 기반 실물 보드. 애플리케이션과 제어기 SW가 SW 클러스터 단위로 UCM에 설치·관리됨</li>
             <li><b>TCU · 외부망</b>HILS 장비의 TAP 기능으로 VC–TCU 간 외부망을 연동해 OTA 서버 캠페인을 VC까지 전달</li>
-            <li><b>PC</b>ConfigurationDesk·MATLAB으로 플랜트 모델 구성, ControlDesk로 모사·관찰, AutomationDesk로 자동 평가, Android 에뮬레이터로 앱마켓 실행</li>
+            <li><b>PC</b>ConfigurationDesk로 SOME/IP 인터페이스를 HILS에 연동, ControlDesk로 모사·관찰, AutomationDesk로 자동 평가, Android 에뮬레이터로 앱마켓 실행</li>
           </ul>
           <div class="figs">
             <figure><a href="assets/ota-vc-hils.jpg"><img src="assets/ota-vc-hils.jpg" alt="SCALEXIO 안의 표준제어기 1~5 모사 환경이 SOME/IP Board 1, 2를 거쳐 VC와 연결된 구성도" loading="lazy" width="1336" height="672"></a>
